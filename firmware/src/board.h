@@ -4,17 +4,19 @@
 #include <stdint.h>
 
 /*
- * STM32F722RET6 on this board. The 25 MHz KC2520Z drives PH0 only
- * (HSE bypass). PH1 is open. USB D+/D- are PA11/PA12.
+ * STM32F722RET6 pin map from orca.kicad_pcb.
+ * The 25 MHz KC2520Z clock is on PH1. PH0 is open, so the core runs from HSI.
+ * USB D+/D- are PA11/PA12.
  *
  * PA0  SERVO1   TIM2_CH1     PA4  ICM_CS    GPIO
  * PA1  SERVO2   TIM2_CH2     PA5  ICM_SCK   SPI1
  * PA6  ICM_SDO  SPI1 MISO    PA7  ICM_SDI   SPI1 MOSI
- * PB0  ICM_INT1             PB3  SD_CD
- * PB5  ICM_INT2             PB6  I2C_SCL
+ * PA8  ICM_INT1             PA9  ICM_INT2
+ * PB0  ICM_INT2             PB3  SD_CD
+ * PB5  BQ_INT               PB6  I2C_SCL
  * PB7  I2C_SDA              PB8  BQ_CE     active low
- * PB9  BQ_INT               PC4  BMP_INT
- * PC8-PC12, PD2  SDMMC1 data, clock, command
+ * PB9  BMP_INT              PC4  ICM_INT1
+ * PC8-PC12 SDMMC1 data and clock. PD2 is open, SD_CMD is not on the MCU.
  * PC14/PC15 LSE 32.768 kHz
  */
 
@@ -112,6 +114,10 @@ typedef struct {
 #define PIN_I2C_SDA  7
 #define PIN_BQ_CE    8
 #define PIN_SD_CD    3
+#define PIN_BMP_INT  9
+#define PIN_BQ_INT   5
+#define PIN_ICM_INT1 4
+#define PIN_ICM_INT2 0
 
 extern uint32_t SystemCoreClock;
 

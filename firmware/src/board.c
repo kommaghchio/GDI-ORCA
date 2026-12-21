@@ -8,40 +8,9 @@ uint32_t SystemCoreClock = 16000000u;
 
 void clock_init(void)
 {
-    RCC->CR |= (1u << 18);
-    RCC->CR |= (1u << 16);
-    for (uint32_t n = 0; n < 1000000u; n++) {
-        if (RCC->CR & (1u << 17)) {
-            break;
-        }
-        if (n == 999999u) {
-            RCC->CR &= ~((1u << 16) | (1u << 18));
-            SystemCoreClock = 16000000u;
-            FLASH->ACR = 0;
-            return;
-        }
-    }
-
-    RCC->APB1ENR |= (1u << 28);
-    PWR->CR1 = (PWR->CR1 & ~(3u << 14)) | (3u << 14);
-    PWR->CR1 |= (1u << 16);
-    for (uint32_t n = 0; n < 1000000u && (PWR->CSR1 & (1u << 16)) == 0; n++) {
-    }
-    PWR->CR1 |= (1u << 17);
-    for (uint32_t n = 0; n < 1000000u && (PWR->CSR1 & (1u << 17)) == 0; n++) {
-    }
-
-    RCC->PLLCFGR = 25u | (432u << 6) | (1u << 22) | (9u << 24);
-    RCC->CR |= (1u << 24);
-    while ((RCC->CR & (1u << 25)) == 0) {
-    }
-
-    FLASH->ACR = 7u | (1u << 8) | (1u << 9);
-    RCC->CFGR = (5u << 10) | (4u << 13);
-    RCC->CFGR = (RCC->CFGR & ~3u) | 2u;
-    while ((RCC->CFGR & (3u << 2)) != (2u << 2)) {
-    }
-    SystemCoreClock = 216000000u;
+    /* Reset already starts HSI at 16 MHz. PH0 is not driven on this board. */
+    SystemCoreClock = 16000000u;
+    FLASH->ACR = 0;
 }
 
 void delay_init(void)

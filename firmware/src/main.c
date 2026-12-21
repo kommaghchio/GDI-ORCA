@@ -32,11 +32,13 @@ int main(void)
 
     gpio_out(GPIOB, PIN_BQ_CE, 0);
     gpio_write(GPIOB, PIN_BQ_CE, 0);
-    gpio_in(GPIOB, 0, 1);
-    gpio_in(GPIOB, 5, 1);
-    gpio_in(GPIOB, 9, 1);
+    gpio_in(GPIOC, PIN_ICM_INT1, 1);
+    gpio_in(GPIOA, 8, 1);
+    gpio_in(GPIOB, PIN_ICM_INT2, 1);
+    gpio_in(GPIOA, 9, 1);
+    gpio_in(GPIOB, PIN_BQ_INT, 1);
+    gpio_in(GPIOB, PIN_BMP_INT, 1);
     gpio_in(GPIOB, PIN_SD_CD, 1);
-    gpio_in(GPIOC, 4, 1);
 
     g_imu_ok = icm_init();
     g_baro_ok = bmp_init();
