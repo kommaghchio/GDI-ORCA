@@ -215,6 +215,7 @@
       "track_widths": [
         0.0,
         0.2,
+        0.3,
         0.4,
         0.6
       ],
@@ -677,7 +678,7 @@
         "uuid": "0317b452-a1b7-45b1-86f0-abd0d959d24f"
       }
     ],
-    "used_designators": "USB1,U1-7,J1-3,R1-17,RB1-5,#PWR1-40,D1,C1-28,L1-4,FB1,Y1-2,SW1-2",
+    "used_designators": "USB1,U1-7,J1-3,R1-18,RB1-5,#PWR1-55,D1,C1-37,L1-4,FB1,Y1-2,SW1-2",
     "variants": []
   },
   "sheets": [
