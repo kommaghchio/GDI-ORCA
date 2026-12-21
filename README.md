@@ -5,7 +5,7 @@ I used KiCad, from which I used easyeda2kicad in order to get the footprints and
 
 https://github.com/uPesy/easyeda2kicad.py
 
-It uses the STM32F722RET6 as the main brains.
+It uses the STM32F722RET6 as the main brains. Other components include the ICM-45686 as the IMU, the BQ25883RGER as the battery charger, and the BMP 580 as the pressure sensor. Other chips are used for voltage control.
 
 Schematics:
 <img width="389" height="260" alt="Screenshot 2026-11-08 155603" src="https://github.com/user-attachments/assets/ecfa9dda-d11c-454f-a556-0ccd3f4a67ee" />
